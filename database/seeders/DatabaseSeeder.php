@@ -52,5 +52,14 @@ class DatabaseSeeder extends Seeder
                 'permission_id' => $permission->id,
             ]);
         }
+
+        // Assign all permissions to admin user
+        $permissions = Permission::all();
+        foreach ($permissions as $permission) {
+            DB::table('user_permission')->insert([
+                'user_id' => $user->id,
+                'permission_id' => $permission->id,
+            ]);
+        }
     }
 }

@@ -45,4 +45,27 @@ class User extends Authenticatable
             'password' => 'hashed',
         ];
     }
+
+    public function role()
+    {
+        return $this->belongsTo(Role::class);
+    }
+
+    // Ambil semua permission (gabungan role + user)
+    public function getAllPermissionsAttribute()
+    {
+        $rolePermissions = $this->role ? $this->role->permissions : collect();
+        return $rolePermissions->merge($this->permissions)->unique('id');
+    }
+
+    // Cek apakah user punya permission tertentu
+    public function hasPermission($permissionName)
+    {
+        return $this->all_permissions->contains('name', $permissionName);
+    }
+
+    public function permissions()
+    {
+        return $this->belongsToMany(Permission::class, 'user_permission');
+    }
 }

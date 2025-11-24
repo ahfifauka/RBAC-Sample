@@ -12,4 +12,10 @@ class UserManagementController extends Controller
         $users = User::all();
         return view('user-management.index', compact('users'));
     }
+
+    public function show($id)
+    {
+        $user = User::with(['role', 'permissions'])->where('id', $id)->first();
+        return view('user-management.show', compact('user'));
+    }
 }
