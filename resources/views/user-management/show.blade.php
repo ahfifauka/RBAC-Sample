@@ -8,7 +8,10 @@
             <h6>Email : {{ $user->email }}</h6>
             <h6>Current Role : {{ $user->role->name }}</h6>
             <div>
-                <table class="table">
+                <div class="d-flex justify-content-end">
+                    <button class="btn btn-primary btn-sm">Tambah Permission</button>
+                </div>
+                <table class="table mt-2">
                     <thead>
                         <tr>
                             <th style="width: 25px" class="text-center">No</th>

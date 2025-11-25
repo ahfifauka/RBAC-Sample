@@ -14,7 +14,7 @@
                     <tr>
                         <th style="width: 30px" class="text-center">No</th>
                         <th>Permission name</th>
-                        <th style="width: 50px" class="tetx-center">Opsi</th>
+                        <th style="width: 50px" class="text-center">Opsi</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -23,7 +23,12 @@
                         <td class="text-center">{{ $index + 1 }}</td>
                         <td>{{ $permission->name }}</td>
                         {{-- role option menu --}}
-                        <td></td>
+                        <td>
+                            <div class="d-flex justify-content-center gap-1">
+                                <button class="btn btn-warning btn-sm">Edit</button>
+                                <button class="btn btn-danger btn-sm">Hapus</button>
+                            </div>
+                        </td>
                     </tr>
                     @empty
                     <tr>

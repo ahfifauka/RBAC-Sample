@@ -5,7 +5,7 @@
         <div class="card-header">User Management Access</div>
         <div class="card-body">
             <div class="d-flex justify-content-end">
-                <a href="#" class="btn btn-primary btn-sm mb-3">Add User</a>
+                <a href="#" class="btn btn-primary btn-sm mb-3">User Baru</a>
             </div>
             <table class="table">
                 <thead>
