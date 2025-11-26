@@ -29,7 +29,7 @@ class DatabaseSeeder extends Seeder
             'produk-delete',
             'transaksi-create',
             'laporan-read',
-            'update-permission',
+            'update-user-permission',
             'role-create',
             'role-update',
             'role-delete',
