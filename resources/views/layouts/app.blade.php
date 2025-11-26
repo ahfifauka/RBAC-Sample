@@ -19,6 +19,7 @@
 </head>
 
 <body>
+    @include('sweetalert::alert')
     <div id="app">
         <nav class="navbar navbar-expand-md navbar-light bg-white shadow-sm">
             <div class="container">
@@ -40,6 +41,26 @@
                         </li>
                         <li class="nav-item">
                             <a href="{{ route('user-management.index') }}" class="nav-link">User Management Access</a>
+                        </li>
+                        <li class="dropdown nav-item">
+                            <a class="btn dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                Produk
+                            </a>
+
+                            <ul class="dropdown-menu">
+                                <li><a class="dropdown-item" href="#">Data Produk</a></li>
+                                <li><a class="dropdown-item" href="#">Create Produk</a></li>
+                            </ul>
+                        </li>
+                        <li class="dropdown nav-item">
+                            <a class="btn dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                Transaksi
+                            </a>
+
+                            <ul class="dropdown-menu">
+                                <li><a class="dropdown-item" href="#">Transaksi Baru</a></li>
+                                <li><a class="dropdown-item" href="#">Laporan Transaksi</a></li>
+                            </ul>
                         </li>
                     </ul>
 

@@ -18,19 +18,27 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        $roles = ['admin', 'manager', 'cashier', 'staff'];
+        $roles = ['superadmin', 'manager', 'cashier', 'staff'];
         foreach ($roles as $role) {
             Role::create(['name' => $role]);
         }
 
         $permissions = [
             'produk-create',
-            'produk-read',
             'produk-update',
             'produk-delete',
             'transaksi-create',
             'laporan-read',
-            'user-manage',
+            'update-permission',
+            'role-create',
+            'role-update',
+            'role-delete',
+            'permission-create',
+            'permission-update',
+            'permission-delete',
+            'user-create',
+            'user-update',
+            'user-delete',
         ];
 
         foreach ($permissions as $permission) {
@@ -41,7 +49,7 @@ class DatabaseSeeder extends Seeder
             'name'  => 'admin',
             'email' => 'admin@admin.com',
             'password' => bcrypt('admin123'),
-            'role_id' => Role::where('name', 'admin')->first()->id,
+            'role_id' => Role::where('name', 'superadmin')->first()->id,
         ]);
 
         // Assign all permissions to admin role
